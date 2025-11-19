@@ -1,0 +1,263 @@
+/* ===== BODY BASE ===== */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Light Mode */
+body.light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Dark Mode Full Screen */
+body.dark {
+  background: linear-gradient(145deg, #0b132b, #1c2541); /* full screen gradient */
+  color: #e2e8f0;
+}
+
+/* Ensure the app container also takes full height */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+body.light .sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+}
+
+body.dark .sidebar {
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  color: #cbd5e1;
+}
+
+/* Sidebar links */
+.sidebar a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.sidebar a.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  border-radius: 0 0 16px 16px;
+  transition: all 0.3s ease;
+}
+
+body.light .topbar {
+  background: #f9fafb;
+  color: #0f172a;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+body.dark .topbar {
+  background: rgba(16, 24, 39, 0.95);
+  color: #e2e8f0;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Input styles */
+body.light .topbar input {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+body.dark .topbar input {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid #475569;
+  color: #f8fafc;
+}
+
+body.dark .topbar input::placeholder {
+  color: #94a3b8;
+}
+
+/* ===== Page Content ===== */
+.page-content {
+  flex: 1;
+  padding: 25px;
+  margin-left: 240px;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+body.light .page-content {
+  background: rgba(255, 255, 255, 0.75);
+  color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+body.dark .page-content {
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===== Tables ===== */
+.page-content table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+body.light .page-content table {
+  background: #ffffff;
+  color: #111827;
+}
+
+body.dark .page-content table {
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+}
+
+.page-content th,
+.page-content td {
+  padding: 12px 16px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+body.light .page-content th {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+body.dark .page-content th {
+  background: rgba(37, 50, 74, 0.95);
+  color: #93c5fd;
+}
+
+.page-content tr:hover {
+  background: rgba(71, 85, 105, 0.1);
+}
+
+body.light .page-content tr:hover {
+  background: #f9fafb;
+}
+
+/* ===== Buttons ===== */
+.edit-btn {
+  background: #facc15;
+  color: #1e293b;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: #fff;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Scrollbar */
+body.dark .main::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+body.light .main::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+
+/* ===== Buttons ===== */
+
+/* Logout Button */
+.logout-btn {
+  padding: 8px 16px;
+  background-color: #38bdf8; /* blue light mode */
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+  background-color: #0ea5e9; /* slightly darker blue */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+}
+
+/* Dark Mode Toggle Button */
+.darkmode-btn {
+  padding: 8px 16px;
+  background-color: #1e293b; /* dark gray for light mode or secondary */
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.darkmode-btn:hover {
+  background-color: #334155; /* lighter hover in dark tone */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(51, 65, 85, 0.4);
+}
+
+/* ===== Dark Mode Button Adjustments ===== */
+body.dark .logout-btn {
+  background-color: #3b82f6; /* bright blue in dark mode */
+  color: #ffffff;
+}
+
+body.dark .logout-btn:hover {
+  background-color: #60a5fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
+}
+
+body.dark .darkmode-btn {
+  background-color: #0f172a; /* darker button in dark mode */
+  color: #ffffff;
+}
+
+body.dark .darkmode-btn:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.4);
+}
